@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>제천 2박 3일 여행 🌿</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --main: #A87070;
+    --light: #F2E8E8;
+    --sub: #C4A0A0;
+    --dark: #5C4040;
+    --bg: #F7F3F0;
+    --white: #fff;
+    --muted: #D4B8B8;
+    --fog: #B0B8C4;
+    --plum: #3D3540;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--plum);
+    min-height: 100vh;
+  }
+
+  .hero {
+    background: linear-gradient(160deg, #5C4040 0%, #A87070 60%, #D4B8B8 100%);
+    padding: 48px 20px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
+    color: rgba(255,255,255,0.65); text-transform: uppercase;
+    margin-bottom: 10px; position: relative;
+  }
+  .hero h1 {
+    font-size: 28px; font-weight: 700; color: #fff;
+    line-height: 1.3; margin-bottom: 8px; position: relative;
+  }
+  .hero-dates {
+    font-size: 13px; color: rgba(255,255,255,0.75);
+    margin-bottom: 20px; position: relative;
+  }
+  .hero-tags {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+    position: relative;
+  }
+  .hero-tag {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff; font-size: 11px; font-weight: 500;
+    padding: 4px 12px; border-radius: 20px;
+    backdrop-filter: blur(4px);
+  }
+
+  .tab-nav {
+    display: flex; background: var(--white);
+    border-bottom: 1px solid var(--light);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 8px rgba(92,64,64,0.06);
+  }
+  .tab-btn {
+    flex: 1; padding: 14px 8px;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 12px; font-weight: 700;
+    color: var(--sub); background: none; border: none;
+    border-bottom: 2.5px solid transparent;
+    cursor: pointer; transition: all 0.2s;
+    line-height: 1.3;
+  }
+  .tab-btn.active {
+    color: var(--main);
+    border-bottom-color: var(--main);
+  }
+
+  .day-panel { display: none; padding: 0 16px 40px; }
+  .day-panel.active { display: block; }
+
+  .day-header {
+    padding: 24px 0 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .day-badge {
+    background: var(--main); color: #fff;
+    font-size: 11px; font-weight: 700;
+    padding: 4px 12px; border-radius: 20px;
+  }
+  .day-title { font-size: 16px; font-weight: 700; color: var(--dark); }
+  .day-date { font-size: 12px; color: var(--sub); margin-left: auto; }
+
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 8px; top: 0; bottom: 0;
+    width: 1.5px; background: var(--light);
+  }
+
+  .tl-item { position: relative; margin-bottom: 12px; }
+  .tl-dot {
+    position: absolute; left: -26px; top: 16px;
+    width: 12px; height: 12px; border-radius: 50%;
+    border: 2px solid var(--main); background: var(--bg);
+    z-index: 1;
+  }
+  .tl-dot.fill { background: var(--main); }
+  .tl-dot.spa { background: var(--main); box-shadow: 0 0 0 3px rgba(168,112,112,0.2); }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: 12px;
+    padding: 14px 16px;
+    transition: box-shadow 0.15s;
+  }
+  .card:hover { box-shadow: 0 3px 16px rgba(168,112,112,0.1); }
+  .card.highlight {
+    border-color: var(--main);
+    background: linear-gradient(135deg, #FFF9F9 0%, #F2E8E8 100%);
+  }
+
+  .card-row { display: flex; align-items: flex-start; gap: 10px; }
+  .time-badge {
+    font-size: 11px; font-weight: 700; color: var(--main);
+    white-space: nowrap; min-width: 46px; padding-top: 2px;
+    line-height: 1.5;
+  }
+  .card-body { flex: 1; }
+  .card-title {
+    font-size: 13.5px; font-weight: 700; color: var(--dark);
+    margin-bottom: 3px; line-height: 1.4;
+  }
+  .card-desc {
+    font-size: 12px; color: #888; line-height: 1.6;
+    margin-bottom: 6px;
+  }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip {
+    font-size: 10.5px; font-weight: 500;
+    padding: 2px 8px; border-radius: 20px;
+  }
+  .chip-hours { background: #FFF8EE; color: #9C7030; }
+  .chip-park  { background: #EEF4F0; color: #508060; }
+  .chip-book  { background: var(--light); color: var(--main); border: 1px solid var(--muted); }
+  .chip-tip   { background: #EEF4FB; color: #4060A0; }
+  .chip-warn  { background: #FFF0EE; color: #C05040; }
+  .chip-spa   { background: var(--main); color: #fff; }
+  .chip-menu  { background: var(--light); color: var(--dark); }
+
+  .naver-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 8px;
+    background: #03C75A; color: #fff;
+    font-family: 'Noto Sans KR', sans-serif;
+    font-size: 11px; font-weight: 700;
+    padding: 5px 12px; border-radius: 6px;
+    text-decoration: none; border: none;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .naver-btn:hover { background: #02a84b; }
+  .naver-btn svg { width: 12px; height: 12px; fill: #fff; }
+
+  .spa-label {
+    display: inline-block;
+    background: var(--main); color: #fff;
+    font-size: 10px; font-weight: 700;
+    padding: 2px 8px; border-radius: 4px;
+    margin-bottom: 5px; letter-spacing: 0.05em;
+  }
+
+  .book-alert {
+    background: #FFF9F9;
+    border: 1px dashed var(--muted);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-top: 8px;
+    font-size: 12px; color: var(--main); line-height: 1.65;
+  }
+  .book-alert a { color: var(--main); font-weight: 700; }
+
+  .divider { height: 1px; background: var(--light); margin: 16px 0; }
+
+  .note {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    font-size: 12px; color: var(--dark); line-height: 1.8;
+  }
+  .note-title {
+    font-size: 13px; font-weight: 700; color: var(--main);
+    margin-bottom: 8px;
+  }
+
+  .menu-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; margin-top: 8px;
+  }
+  .menu-card {
+    background: var(--white);
+    border: 1px solid var(--light);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .menu-day { font-size: 10px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
+  .menu-name { font-size: 13px; font-weight: 700; color: var(--dark); margin-bottom: 2px; }
+  .menu-desc { font-size: 11px; color: #888; }
+  .menu-type {
+    display: inline-block; font-size: 10px;
+    background: var(--light); color: var(--main);
+    padding: 1px 7px; border-radius: 20px;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 400px) {
+    .hero h1 { font-size: 22px; }
+    .menu-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-eyebrow">2박 3일 여행 플랜</div>
+  <h1>제천 힐링 트립 🌿</h1>
+  <div class="hero-dates">5/27(수) — 5/29(금) · 커플 2인</div>
+  <div class="hero-tags">
+    <span class="hero-tag">🏌️ 양평 골프 출발</span>
+    <span class="hero-tag">💧 해브나인 스파</span>
+    <span class="hero-tag">🚡 청풍호 케이블카</span>
+    <span class="hero-tag">🏔️ 옥순봉 출렁다리</span>
+  </div>
+</div>
+
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab(0)">DAY 1<br>골프·스파</button>
+  <button class="tab-btn" onclick="switchTab(1)">DAY 2<br>청풍호·의림지</button>
+  <button class="tab-btn" onclick="switchTab(2)">DAY 3<br>출렁다리·귀경</button>
+  <button class="tab-btn" onclick="switchTab(3)">📋 예약·체크리스트</button>
+</div>
+
+<!-- DAY 1 -->
+<div class="day-panel active" id="panel-0">
+  <div class="day-header">
+    <span class="day-badge">DAY 1</span>
+    <span class="day-title">양평 골프 → 제천 도착 → 스파</span>
+    <span class="day-date">5/27(수)</span>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">06:00</span>
+          <div class="card-body">
+            <div class="card-title">🚗 서울 출발 → 양평TPC 골프</div>
+            <div class="card-desc">라운딩 후 약 14:00 제천으로 출발. 양평 → 제천 약 1시간 20분.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">15:30</span>
+          <div class="card-body">
+            <div class="card-title">🏨 레스트리 리솜 체크인</div>
+            <div class="card-desc">짐 풀고 여유롭게 수영복·수영모·아쿠아슈즈로 갈아입기.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-warn">⚠️ 수영복·수영모·아쿠아슈즈 필참</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/레스트리리솜" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot spa"></div>
+      <div class="card highlight">
+        <div class="card-row">
+          <span class="time-badge">16:00<br>~18:00</span>
+          <div class="card-body">
+            <div class="spa-label">💧 HIGHLIGHT</div>
+            <div class="card-title">해브나인 웰니스 스파</div>
+            <div class="card-desc">야외 인피니티풀 + 프라이빗 스톤스파 + 히노끼 편백스파. 주론산·구학산 파노라마 뷰. 골프 후 몸 풀기 최적 타이밍!</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-spa">⏰ 평일 마감 18:00</span>
+              <span class="chip chip-warn">재입장 불가</span>
+              <span class="chip chip-park">🅿 리조트 내 주차</span>
+            </div>
+            <div class="book-alert" style="margin-top:10px">
+              📎 스파 종료 후 <strong>사우나 20:00까지</strong> 추가 이용 가능 (주중 07:00~20:00)<br>
+              온라인 사전 예매 시 할인 → <a href="https://www.resom.co.kr/restree/spa/spa.asp" target="_blank">리솜 공식 홈페이지</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">19:30</span>
+          <div class="card-body">
+            <div class="card-title">🍖 저녁 — 두꺼비식당</div>
+            <div class="card-desc">제천 No.1 맛집. 양푼 등갈비찜 + 곤드레밥 + 메밀전. 스파 후 얼큰한 한 끼 딱.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-menu">매운 등갈비찜 + 곤드레밥</span>
+              <span class="chip chip-hours">⏰ ~22:00 (LO 21:00)</span>
+              <span class="chip chip-park">🅿 건물 뒷편 전용주차장</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EB%91%90%EA%BA%BC%EB%B9%84%EC%8B%9D%EB%8B%B9" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">21:30</span>
+          <div class="card-body">
+            <div class="card-title">🧁 디저트 — 부성당</div>
+            <div class="card-desc">제과기능장 직영 베이커리 카페. 소금빵 + 아이스 아메리카노. 22:00까지 영업.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-hours">⏰ 매일 09:00~22:00 연중무휴</span>
+              <span class="chip chip-park">🅿 전용주차장</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EB%B6%80%EC%84%B1%EB%8B%B9%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 2 -->
+<div class="day-panel" id="panel-1">
+  <div class="day-header">
+    <span class="day-badge">DAY 2</span>
+    <span class="day-title">청풍호 + 의림지 + 시내 탐방</span>
+    <span class="day-date">5/28(목)</span>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">10:00</span>
+          <div class="card-body">
+            <div class="card-title">🚡 청풍호반 케이블카</div>
+            <div class="card-desc">비봉산 정상까지 9분. 청풍호 파노라마 뷰. 일반·크리스탈 캐빈 선택 가능. 왕복 약 1시간.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-book">⚠️ 사전 예약 권장</span>
+              <span class="chip chip-hours">⏰ 09:30~18:00</span>
+              <span class="chip chip-park">🅿 제1·2·3주차장 무료</span>
+              <span class="chip chip-tip">일반 18,000 / 크리스탈 23,000원</span>
+            </div>
+            <div class="book-alert">
+              📎 온라인 예약 시 1인당 1,000원 할인 → <a href="https://www.cheongpungcablecar.com" target="_blank">cheongpungcablecar.com</a>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%B2%AD%ED%92%8D%ED%98%B8%EB%B0%98%EC%BC%80%EC%9D%B4%EB%B8%94%EC%B9%B4" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">11:30</span>
+          <div class="card-body">
+            <div class="card-title">☕ 카페 너른</div>
+            <div class="card-desc">청풍호 3면 루프탑 뷰 + 미니 식물원. 빵도 맛있어서 일찍 가야 소진 전에 먹을 수 있음.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-hours">⏰ 목요일 정상 영업 ✅ 10:00~18:00</span>
+              <span class="chip chip-park">🅿 넓은 주차장</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EC%B9%B4%ED%8E%98%EB%84%88%EB%A5%B8" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">13:00</span>
+          <div class="card-body">
+            <div class="card-title">🍝 점심 — 라포르게따</div>
+            <div class="card-desc">의림지 근처 이탈리안 파스타 맛집. 버섯 크림 파스타 + 스테이크 샐러드. 음료 1잔 서비스.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-book">⚠️ 네이버 예약 필수</span>
+              <span class="chip chip-hours">⏰ 11:30~15:00 / 17:00~21:00 (월 휴무)</span>
+              <span class="chip chip-park">🅿 건물 앞 주차 가능</span>
+            </div>
+            <div class="book-alert">
+              📎 예약 → <a href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EB%9D%BC%ED%8F%AC%EB%A5%B4%EA%B2%8C%EB%94%B0" target="_blank">네이버 플레이스 예약하기</a>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EB%9D%BC%ED%8F%AC%EB%A5%B4%EA%B2%8C%EB%94%B0" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">15:00</span>
+          <div class="card-body">
+            <div class="card-title">🌿 의림지 산책</div>
+            <div class="card-desc">제천 10경 중 하나. 호수 한 바퀴 30~40분 여유롭게 산책. 무료 개방.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-hours">⏰ 24시간 무료 개방</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EC%9D%98%EB%A6%BC%EC%A7%80" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">16:00</span>
+          <div class="card-body">
+            <div class="card-title">☕ 마일드폰드 (의림지 카페)</div>
+            <div class="card-desc">의림지 바로 옆 호수뷰 감성 카페. 연중무휴라 안심.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-hours">⏰ 연중무휴 ✅</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EB%A7%88%EC%9D%BC%EB%93%9C%ED%8F%B0%EB%93%9C" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">19:00</span>
+          <div class="card-body">
+            <div class="card-title">🐙 저녁 — 불나는 쭈꾸미</div>
+            <div class="card-desc">신선 쭈꾸미 구이 + 들깨 칼국수 세트. 4단계 매운맛 조절 가능. 구글 ⭐5.0.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-menu">쭈꾸미 구이 + 들깨 칼국수</span>
+              <span class="chip chip-hours">⏰ 목 10:30~21:00 ✅</span>
+              <span class="chip chip-park">🅿 전용주차장</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EB%B6%88%EB%82%98%EB%8A%94%EC%AD%88%EA%BE%B8%EB%AF%B8" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">21:00</span>
+          <div class="card-body">
+            <div class="card-title">🥐 디저트 — 물태리빵집 or 부성당 테이크아웃</div>
+            <div class="card-desc">스콘·구움 과자 테이크아웃 후 숙소 복귀. 부성당은 22:00까지.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DAY 3 -->
+<div class="day-panel" id="panel-2">
+  <div class="day-header">
+    <span class="day-badge">DAY 3</span>
+    <span class="day-title">자연 힐링 후 여유롭게 귀경</span>
+    <span class="day-date">5/29(금)</span>
+  </div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">08:30</span>
+          <div class="card-body">
+            <div class="card-title">🌄 리조트 산책 or 조식</div>
+            <div class="card-desc">마묵 라운지 브런치 (B2, 08:00~19:00) 또는 리조트 주변 트레킹 코스 가볍게. 마지막 아침 느긋하게.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-hours">⏰ 마묵 라운지 평일 08:00~19:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">11:00</span>
+          <div class="card-body">
+            <div class="card-title">🏨 체크아웃</div>
+            <div class="card-desc">짐 챙기고 체크아웃. 차에 짐 싣고 출발 준비.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-hours">체크아웃 11:00</span>
+              <span class="chip chip-tip">💡 레이트 체크아웃 희망 시 전날 프런트 문의 (30분당 10,000원, 최대 13:00)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">11:30</span>
+          <div class="card-body">
+            <div class="card-title">🏔️ 옥순봉 출렁다리</div>
+            <div class="card-desc">청풍호 위를 가로지르는 짜릿한 출렁다리. 약 40분 소요. 입장료 3,000원 (2,000원 제천사랑상품권 환급).</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-hours">⏰ 금요일 09:00~18:00 ✅</span>
+              <span class="chip chip-park">🅿 공영주차장 무료</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%98%A5%EC%88%9C%EB%B4%89%EC%B6%9C%EB%A0%81%EB%8B%A4%EB%A6%AC" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">13:00</span>
+          <div class="card-body">
+            <div class="card-title">☕ 카페 글루글루</div>
+            <div class="card-desc">출렁다리 바로 옆 청풍호 조망 카페. 2층 테라스 뷰 최고.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-hours">⏰ 매일 10:00~19:00</span>
+              <span class="chip chip-park">🅿 매장 앞 주차</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EC%B9%B4%ED%8E%98%EA%B8%80%EB%A3%A8%EA%B8%80%EB%A3%A8" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot fill"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">14:30</span>
+          <div class="card-body">
+            <div class="card-title">🌿 점심 — 산마을</div>
+            <div class="card-desc">곤드레나물 비빔밥 + 두툼한 감자전 + 된장찌개. 정갈하고 건강한 마지막 식사.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-menu">곤드레밥 + 감자전 + 된장찌개</span>
+              <span class="chip chip-hours">⏰ 금요일 정상 영업 ✅</span>
+              <span class="chip chip-park">🅿 매장 앞 주차</span>
+            </div>
+            <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EC%82%B0%EB%A7%88%EC%9D%84%20%EA%B3%A4%EB%93%9C%EB%A0%88%EB%B0%A5" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+              네이버 지도
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="card">
+        <div class="card-row">
+          <span class="time-badge">16:00</span>
+          <div class="card-body">
+            <div class="card-title">🚗 서울 귀경</div>
+            <div class="card-desc">제천 → 서울 약 2시간 소요. 금요일 귀경길이라 17~18시 전 출발 추천.</div>
+            <div class="chips" style="margin-top:6px">
+              <span class="chip chip-warn">⚠️ 금요일 저녁 귀경 정체 주의</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 체크리스트 -->
+<div class="day-panel" id="panel-3">
+  <div class="day-header">
+    <span class="day-badge" style="background:var(--plum)">📋</span>
+    <span class="day-title">예약 & 체크리스트</span>
+  </div>
+
+  <div class="note">
+    <div class="note-title">🔴 예약 필수 (지금 바로!)</div>
+    <div style="margin-bottom:12px">
+      <div style="font-weight:700;color:var(--dark);margin-bottom:3px">① 청풍호반 케이블카</div>
+      <div style="font-size:12px;color:#888;margin-bottom:6px">온라인 예약 시 1인당 1,000원 할인. 평일도 대기 발생.</div>
+      <a class="naver-btn" href="https://www.cheongpungcablecar.com" target="_blank" style="background:var(--main)">예약 바로가기 →</a>
+    </div>
+    <div class="divider"></div>
+    <div>
+      <div style="font-weight:700;color:var(--dark);margin-bottom:3px">② 라포르게따 (5/28 점심)</div>
+      <div style="font-size:12px;color:#888;margin-bottom:6px">소규모 식당. 당일 예약 어려움. 네이버 사전 예약 필수.</div>
+      <a class="naver-btn" href="https://map.naver.com/p/search/%EC%A0%9C%EC%B2%9C%20%EB%9D%BC%ED%8F%AC%EB%A5%B4%EA%B2%8C%EB%94%B0" target="_blank" style="background:var(--main)">네이버 예약 →</a>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-title">💧 DAY 1 스파 준비물</div>
+    <div style="font-size:12px;line-height:2.2;color:var(--dark)">
+      ✅ 수영복 (현장 대여 불가, 반드시 지참)<br>
+      ✅ 수영모 (캡모자 OK, 썬캡 불가)<br>
+      ✅ 아쿠아슈즈 (미착용 시 입장 불가)<br>
+      ✅ 가운·바스타올 (현장 유료 대여 가능)<br>
+      ✅ 귀중품은 입구 안내소에 보관
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-title">🍽️ 3일 식사 메뉴 (겹치지 않음)</div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-day">DAY 1 저녁</div>
+        <div class="menu-name">두꺼비식당</div>
+        <div class="menu-desc">양푼 등갈비찜 + 곤드레밥</div>
+        <span class="menu-type">한식·육류</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-day">DAY 2 점심</div>
+        <div class="menu-name">라포르게따</div>
+        <div class="menu-desc">버섯 크림 파스타</div>
+        <span class="menu-type">이탈리안</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-day">DAY 2 저녁</div>
+        <div class="menu-name">불나는 쭈꾸미</div>
+        <div class="menu-desc">쭈꾸미 구이 + 들깨 칼국수</div>
+        <span class="menu-type">한식·해물</span>
+      </div>
+      <div class="menu-card">
+        <div class="menu-day">DAY 3 점심</div>
+        <div class="menu-name">산마을</div>
+        <div class="menu-desc">곤드레밥 정식 + 감자전</div>
+        <span class="menu-type">한식·채식류</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div class="note-title">💡 꿀팁</div>
+    <div style="font-size:12px;line-height:2.2;color:var(--dark)">
+      🎟️ <strong>케이블카 탑승권</strong> → 제천사랑상품권(모아) 5,000원 제공<br>
+      🎟️ <strong>옥순봉 출렁다리</strong> → 입장료 3,000원 중 2,000원 상품권 환급<br>
+      📍 상품권은 제천 시내 가맹점 4,000여 곳에서 현금처럼 사용 가능<br>
+      🚗 <strong>DAY 3 귀경</strong> → 금요일 저녁 정체 심함. 16시 전 출발 권장
+    </div>
+  </div>
+
+</div>
+
+<script>
+function switchTab(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+  document.querySelectorAll('.day-panel').forEach((p, i) => p.classList.toggle('active', i === idx));
+  window.scrollTo({ top: document.querySelector('.tab-nav').offsetTop, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
